@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VCLab · 正在搭建中</title>
+  <meta name="description" content="VCLab — 一个正在搭建中的个人实验室。vclab.com.cfd">
+  <meta name="theme-color" content="#05070d">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="VCLab · 正在搭建中">
+  <meta property="og:description" content="一个新的个人站点即将上线，很快回来看看。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vclab.com.cfd/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23070c16'/%3E%3Cpath d='M18 18l14 30 14-30' fill='none' stroke='%235eead4' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #05070d;
+      --ink: #eef4ff;
+      --muted: #93a1b7;
+      --cyan: #5eead4;
+      --amber: #fbbf24;
+      --line: rgba(255, 255, 255, .09);
+      --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 88px 20px;
+      overflow-x: hidden;
+      position: relative;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(58vmax 58vmax at 12% 8%, rgba(45, 212, 191, .16), transparent 62%),
+        radial-gradient(52vmax 52vmax at 88% 12%, rgba(96, 165, 250, .16), transparent 62%),
+        radial-gradient(46vmax 46vmax at 50% 112%, rgba(251, 191, 36, .09), transparent 60%),
+        #05070d;
+    }
+
+    .grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(ellipse 78% 66% at 50% 42%, #000 25%, transparent 82%);
+      mask-image: radial-gradient(ellipse 78% 66% at 50% 42%, #000 25%, transparent 82%);
+    }
+
+    .spotlight {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 36%), rgba(94, 234, 212, .10), transparent 62%);
+      transition: background .18s ease-out;
+    }
+
+    .panel {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 700px);
+      flex: 0 0 auto;
+      padding: 54px 46px 42px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      text-align: center;
+      border-radius: 30px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(120% 80% at 50% -10%, rgba(94, 234, 212, .10), transparent 55%),
+        linear-gradient(180deg, rgba(17, 25, 41, .78), rgba(6, 11, 20, .82));
+      box-shadow: 0 50px 140px -50px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .07);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+
+    .orb {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 2px;
+    }
+
+    .orb::before {
+      content: "";
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(94, 234, 212, .22), transparent 68%);
+      filter: blur(12px);
+    }
+
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .ring--1 {
+      inset: 0;
+      border: 1px dashed rgba(255, 255, 255, .16);
+      animation: spin 18s linear infinite;
+    }
+
+    .ring--1::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      margin-left: -3px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 16px rgba(94, 234, 212, .95);
+    }
+
+    .ring--2 {
+      inset: 20px;
+      border: 1px solid rgba(94, 234, 212, .26);
+      animation: spin 12s linear infinite reverse;
+    }
+
+    .ring--2::after {
+      content: "";
+      position: absolute;
+      bottom: 4px;
+      right: 12px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 14px rgba(251, 191, 36, .9);
+    }
+
+    .core {
+      position: relative;
+      z-index: 1;
+      width: 80px;
+      height: 80px;
+      display: grid;
+      place-items: center;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      background: linear-gradient(155deg, rgba(94, 234, 212, .22), rgba(96, 165, 250, .10) 52%, rgba(255, 255, 255, .03));
+      box-shadow: 0 24px 60px -22px rgba(45, 212, 191, .65), inset 0 1px 0 rgba(255, 255, 255, .18);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+
+    .core b {
+      font-family: var(--font-mono);
+      font-size: 38px;
+      line-height: 1;
+      font-weight: 600;
+      letter-spacing: -0.06em;
+      color: #f2fffc;
+      text-shadow: 0 0 26px rgba(94, 234, 212, .55);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 0 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      color: #93a4bc;
+    }
+
+    .eyebrow .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 0 4px rgba(94, 234, 212, .12), 0 0 14px rgba(94, 234, 212, .8);
+      animation: breathe 2.6s ease-in-out infinite;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 14em;
+      font-size: clamp(2.15rem, 5.6vw, 3.9rem);
+      line-height: 1.16;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+      background: linear-gradient(180deg, #ffffff 18%, #b7c4d9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .cursor {
+      margin-left: .08em;
+      color: var(--cyan);
+      -webkit-text-fill-color: var(--cyan);
+      font-weight: 500;
+      animation: blink 1.15s steps(2, start) infinite;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(.98rem, 1.5vw, 1.06rem);
+      line-height: 1.95;
+      text-wrap: balance;
+    }
+
+    .domain {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+      padding: 8px 10px 8px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .10);
+      background: rgba(255, 255, 255, .035);
+      font-family: var(--font-mono);
+      font-size: .88rem;
+      letter-spacing: .01em;
+      color: #e4eefc;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+    }
+
+    .domain .scheme { color: #64748b; }
+
+    .copy {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, .12);
+      background: rgba(255, 255, 255, .05);
+      color: #c8d6e8;
+      font: inherit;
+      font-size: 11px;
+      letter-spacing: .08em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+      transition: background .18s ease, border-color .18s ease, color .18s ease;
+    }
+
+    .copy:hover,
+    .copy:focus-visible {
+      background: rgba(94, 234, 212, .14);
+      border-color: rgba(94, 234, 212, .4);
+      color: #eafffb;
+      outline: none;
+    }
+
+    .copy:focus-visible { box-shadow: 0 0 0 3px rgba(94, 234, 212, .2); }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .chips span {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .07);
+      background: rgba(255, 255, 255, .02);
+      color: #8ea0b8;
+      font-size: 12px;
+      letter-spacing: .1em;
+    }
+
+    footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 22px;
+      z-index: 1;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: .18em;
+      color: #56657c;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes breathe { 50% { opacity: .35; transform: scale(.8); } }
+
+    @media (max-width: 560px) {
+      body { padding: 76px 16px; }
+      .panel { padding: 38px 22px 32px; border-radius: 24px; gap: 18px; }
+      .orb { width: 108px; height: 108px; }
+      .core { width: 68px; height: 68px; border-radius: 20px; }
+      .core b { font-size: 32px; }
+      .ring--2 { inset: 17px; }
+      .domain { font-size: .78rem; padding: 7px 8px 7px 16px; gap: 9px; }
+      footer { bottom: 16px; }
+    }
+
+    @media (max-width: 380px) {
+      .panel { padding: 34px 16px 28px; border-radius: 22px; }
+      .domain { font-size: .72rem; gap: 7px; padding: 7px 8px 7px 14px; }
+      .copy { padding: 5px 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .spotlight { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="grid" aria-hidden="true"></div>
+  <div class="spotlight" aria-hidden="true"></div>
+
+  <main class="panel">
+    <div class="orb" aria-hidden="true">
+      <div class="ring ring--1"></div>
+      <div class="ring ring--2"></div>
+      <div class="core"><b>V</b></div>
+    </div>
+
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>VCLab · Personal Lab</p>
+
+    <h1>这里正在搭建中<span class="cursor" aria-hidden="true">_</span></h1>
+
+    <p class="lead">一个新的个人站点即将上线。<br>很快回来看看。</p>
+
+    <div class="domain">
+      <span class="scheme">https://</span>vclab.com.cfd
+      <button class="copy" id="copy" type="button" aria-label="复制域名 vclab.com.cfd">复制</button>
+    </div>
+
+    <div class="chips" aria-label="站点关键词">
+      <span>实验</span>
+      <span>记录</span>
+      <span>项目</span>
+    </div>
+  </main>
+
+  <footer>© <span id="year">2026</span> VCLab · 站点占位页</footer>
+
+  <script>
+    (function () {
+      var year = document.getElementById('year');
+      if (year) year.textContent = String(new Date().getFullYear());
+
+      var root = document.documentElement;
+      window.addEventListener('pointermove', function (e) {
+        root.style.setProperty('--mx', e.clientX + 'px');
+        root.style.setProperty('--my', e.clientY + 'px');
+      }, { passive: true });
+
+      var btn = document.getElementById('copy');
+      if (!btn) return;
+      var timer = null;
+
+      function done(label) {
+        btn.textContent = label;
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () { btn.textContent = '复制'; }, 1800);
+      }
+
+      btn.addEventListener('click', function () {
+        var text = 'vclab.com.cfd';
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {
+            done('已复制');
+          }).catch(function () {
+            fallback(text);
+          });
+        } else {
+          fallback(text);
+        }
+      });
+
+      function fallback(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          done('已复制');
+        } catch (e) {
+          done('复制失败');
+        }
+        ta.remove();
+      }
+    })();
+  </script>
+</body>
+</html>

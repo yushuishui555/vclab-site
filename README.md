@@ -1,0 +1,88 @@
+# VCLab 占位页 · vclab.com.cfd
+
+一个单文件占位页，用于在正式建站前让 **https://vclab.com.cfd/** 保持可访问。Yunamo 的健康检查要求根域（`@`）有地址、站点能正常返回页面，这个页面就是用来满足检查的。
+
+## 文件说明
+
+| 文件 | 作用 |
+|---|---|
+| `index.html` | 占位页，纯静态、无外部依赖，双击即可本地预览 |
+| `CNAME` | 告诉 GitHub Pages 自定义域名是 `vclab.com.cfd` |
+| `.nojekyll` | 让 GitHub Pages 跳过 Jekyll 处理（可选） |
+| `README.md` | 本说明 |
+
+## 方案：GitHub Pages
+
+GitHub Pages 托管在境外，**不需要 ICP 备案**，免费、自带 HTTPS，正好满足“先上线占位页”的需求。
+
+### 准备
+
+- 你的 GitHub 用户名（本机 gh 中记录的是 `yushuishui555`，若不一致请替换下面的用户名）
+- 在 Yunamo 后台能操作 `vclab.com.cfd` 的 DNS
+
+### 第一步：上传文件到 GitHub
+
+**网页方式（不用命令行）**
+
+1. 登录 GitHub，点右上角 `+` → **New repository**，仓库名填 `vclab-site`，选择 **Public**，创建。
+2. 进入仓库，点 **Add file** → **Upload files**，把 `index.html`、`CNAME` 拖进去。`.nojekyll` 是隐藏文件，传不传都不影响。
+   - 不想传 `CNAME` 也可以，稍后在 Pages 设置里填自定义域名效果相同。
+3. 点 **Commit changes** 提交。
+4. 进入 **Settings** → **Pages**：
+   - **Source** 选 `Deploy from a branch`
+   - **Branch** 选 `main` / `(root)` → **Save**
+5. 等 1~2 分钟，Pages 页面出现 `Your site is live at https://<用户名>.github.io/vclab-site/`，先打开这个地址确认真能看到占位页。
+6. 在 **Custom domain** 填 `vclab.com.cfd` → **Save**。
+
+**命令行方式**
+
+```powershell
+# 本机 gh 登录失效时先重新登录
+gh auth login
+
+cd vclab-site
+git init -b main
+git add .
+git commit -m "Add VCLab placeholder page"
+gh repo create vclab-site --public --source . --remote origin --push
+```
+
+仓库创建后，仍按上面第 4~6 步在网页里开启 Pages 并设置自定义域名。
+
+### 第二步：在 Yunamo 添加 DNS 记录
+
+进入 Yunamo → **域名管理** → `vclab.com.cfd` → **DNS 管理**，添加两条记录：
+
+| 类型 | 名称 | 值 | 说明 |
+|---|---|---|---|
+| A | `@` | 185.199.108.153<br>185.199.109.153<br>185.199.110.153<br>185.199.111.153 | 四行，一个记录集里填多个值 |
+| CNAME | `www` | `yushuishui555.github.io` | 换成你的 GitHub 用户名 |
+
+- TTL 用默认值即可。
+- **先不要开启 CDN 代理**：等 GitHub Pages 的 HTTPS 正常后再考虑，否则可能影响证书签发和验证。
+- 如果 GitHub Pages 设置页提示需要验证域名所有权，会给出一个类似 `_github-pages-challenge-<用户名>` 的 TXT 记录，照提示在 Yunamo 加一条 TXT 即可。
+
+### 第三步：等生效并验证
+
+1. 回 GitHub Pages 设置页，等待 **DNS check successful**；随后等待证书签发（通常几分钟到几十分钟），再勾选 **Enforce HTTPS**。
+2. 在 Yunamo 域名概览点 **立即复检**。
+3. 验证：
+
+```powershell
+Resolve-DnsName vclab.com.cfd -Type A
+Resolve-DnsName www.vclab.com.cfd -Type CNAME
+curl.exe -I https://vclab.com.cfd
+```
+
+浏览器打开 **https://vclab.com.cfd** 能看到占位页、地址栏有小锁，即完成。
+
+## 关于 ICP 备案
+
+- 当前放在 GitHub Pages（境外），**不需要 ICP 备案**，这两件事可以一起完成。
+- 以后如果要迁到中国大陆服务器，再按服务器接入商的要求办 ICP；`.cfd` 这类新后缀是否能备案，买国内服务器前先向接入商确认。
+
+## 后续维护
+
+- 正式建站时，把 `index.html` 换成你的真实页面，并按需要去掉 `<meta name="robots" content="noindex">`。
+- 占位页带 `noindex`，不会被搜索引擎收录。
+- 如果国内访问 GitHub Pages 不稳定，可把同一份文件部署到 Cloudflare Pages（同样无需备案），之后把 DNS 切过去即可。
