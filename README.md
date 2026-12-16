@@ -1,5 +1,7 @@
 # VCLab 占位页 · vclab.com.cfd
 
+**状态：已上线** — https://vclab.com.cfd （HTTPS，`www` 与 HTTP 会自动跳转到主域）
+
 一个单文件占位页，用于在正式建站前让 **https://vclab.com.cfd/** 保持可访问。Yunamo 的健康检查要求根域（`@`）有地址、站点能正常返回页面，这个页面就是用来满足检查的。
 
 ## 文件说明
@@ -75,6 +77,13 @@ curl.exe -I https://vclab.com.cfd
 ```
 
 浏览器打开 **https://vclab.com.cfd** 能看到占位页、地址栏有小锁，即完成。
+
+## 证书迟迟不出怎么办
+
+如果 DNS 已经生效、健康检查也通过，但 30 分钟后 GitHub Pages 仍没有 HTTPS 证书（`https://` 报证书错误）：
+
+- 到仓库 **Settings → Pages**，在 **Custom domain** 旁点 **Remove**，再重新填 `vclab.com.cfd` 并 **Save**。
+- 这会重新触发 DNS 检查和 Let's Encrypt 证书申请；本次上线就遇到并这样解决了（状态从 `authorization_created` → `approved`，随后可勾选 **Enforce HTTPS**）。
 
 ## 关于 ICP 备案
 
