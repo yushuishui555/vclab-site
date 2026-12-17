@@ -2,16 +2,25 @@
 
 **状态：已上线** — https://vclab.com.cfd （HTTPS，`www` 与 HTTP 会自动跳转到主域）
 
-一个单文件占位页，用于在正式建站前让 **https://vclab.com.cfd/** 保持可访问。Yunamo 的健康检查要求根域（`@`）有地址、站点能正常返回页面，这个页面就是用来满足检查的。
+占位页 + 站内调查问卷。占位页用于在正式建站前让 **https://vclab.com.cfd/** 保持可访问：Yunamo 的健康检查要求根域（`@`）有地址、站点能正常返回页面。首页底部有「参与 AI 工具使用调查」入口，问卷页在 **https://vclab.com.cfd/survey/**。
 
 ## 文件说明
 
 | 文件 | 作用 |
 |---|---|
 | `index.html` | 占位页，纯静态、无外部依赖，双击即可本地预览 |
+| `survey/` | 调查问卷页（`index.html` / `survey.js` / `survey.css` / `questions.js` / `config.js`） |
 | `CNAME` | 告诉 GitHub Pages 自定义域名是 `vclab.com.cfd` |
 | `.nojekyll` | 让 GitHub Pages 跳过 Jekyll 处理（可选） |
 | `README.md` | 本说明 |
+
+## 调查问卷
+
+- 线上地址：**https://vclab.com.cfd/survey/**
+- 题目、选项、显示和跳过逻辑的单一数据源是 `survey/questions.js`。
+- 提交后端是 Cloudflare Worker + D1，前端 API 地址在 `survey/config.js`。
+- 改完题目后，需要把 `questions.js` 同步到 Worker 并重新部署 Worker，否则服务端校验和 CSV 表头会不一致。
+- 管理后台、管理 Token、部署与测试说明见工作区 `vclab-survey/README.md`（不放在本仓库，避免公开管理信息）。
 
 ## 方案：GitHub Pages
 

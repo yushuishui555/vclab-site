@@ -299,6 +299,51 @@
       letter-spacing: .1em;
     }
 
+    .survey-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-width: 100%;
+      margin-top: 6px;
+      padding: 10px 16px 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(94, 234, 212, .28);
+      background: rgba(94, 234, 212, .055);
+      color: #dcfbf6;
+      font-size: 13px;
+      line-height: 1.4;
+      text-decoration: none;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+    }
+
+    .survey-cta:hover {
+      border-color: rgba(94, 234, 212, .55);
+      background: rgba(94, 234, 212, .1);
+      transform: translateY(-1px);
+    }
+
+    .survey-cta:focus-visible {
+      outline: 2px solid rgba(94, 234, 212, .6);
+      outline-offset: 3px;
+    }
+
+    .survey-tag {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(94, 234, 212, .15);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .14em;
+    }
+
+    .survey-arrow {
+      color: var(--cyan);
+      font-family: var(--font-mono);
+    }
+
     footer {
       position: fixed;
       left: 0;
@@ -369,6 +414,12 @@
       <span>记录</span>
       <span>项目</span>
     </div>
+
+    <a class="survey-cta" href="./survey/">
+      <span class="survey-tag">SURVEY</span>
+      <span>参与 AI 工具使用调查</span>
+      <span class="survey-arrow" aria-hidden="true">→</span>
+    </a>
   </main>
 
   <footer>© <span id="year">2026</span> VCLab · 站点占位页</footer>
