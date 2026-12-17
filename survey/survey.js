@@ -29,10 +29,24 @@ const state = {
   contactError: "",
   submitError: "",
   submitting: false,
+  submissionId: null,
   draft: null,
 };
 
+const SUBMISSION_ID_PATTERN = /^[A-Za-z0-9_-]{8,80}$/;
+
 // ---------- small helpers ----------
+
+function createSubmissionId() {
+  if (window.crypto && typeof window.crypto.randomUUID === "function") {
+    return window.crypto.randomUUID();
+  }
+  return `s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
 
 function esc(value) {
   return String(value == null ? "" : value)
@@ -92,6 +106,10 @@ function loadDraft() {
       answers,
       step,
       startedAt: typeof parsed.startedAt === "number" ? parsed.startedAt : null,
+      submissionId:
+        typeof parsed.submissionId === "string" && SUBMISSION_ID_PATTERN.test(parsed.submissionId)
+          ? parsed.submissionId
+          : null,
     };
   } catch (error) {
     return null;
@@ -106,6 +124,7 @@ function saveDraft() {
         answers: pruneAnswers(state.answers),
         step: state.step,
         startedAt: state.startedAt,
+        submissionId: state.submissionId,
         savedAt: Date.now(),
       })
     );
@@ -533,11 +552,16 @@ function startSurvey(reset) {
     state.answers = {};
     state.step = 0;
     state.startedAt = Date.now();
+    state.submissionId = null;
     clearDraft();
   } else {
     state.answers = pruneAnswers(state.draft.answers);
     state.step = Math.max(0, Math.min(TOTAL_STEPS - 1, state.draft.step || 0));
     state.startedAt = state.draft.startedAt || Date.now();
+    state.submissionId =
+      typeof state.draft.submissionId === "string" && SUBMISSION_ID_PATTERN.test(state.draft.submissionId)
+        ? state.draft.submissionId
+        : null;
   }
   state.draft = null;
   state.contact = { name: "", value: "", consent: false };
@@ -612,6 +636,11 @@ async function submitSurvey() {
   if (state.submitting) return;
   state.submitting = true;
   state.submitError = "";
+  hideSubmitError();
+
+  if (!state.submissionId) state.submissionId = createSubmissionId();
+  saveDraft();
+
   const button = document.getElementById("next-btn");
   if (button) {
     button.disabled = true;
@@ -631,6 +660,7 @@ async function submitSurvey() {
   const payload = {
     answers,
     contact,
+    submissionId: state.submissionId,
     meta: {
       startedAt: state.startedAt,
       elapsedMs: state.startedAt ? Math.max(0, Date.now() - state.startedAt) : null,
@@ -639,36 +669,73 @@ async function submitSurvey() {
     website: document.getElementById("website")?.value || "",
   };
 
-  try {
-    const response = await fetch(CONFIG.submitUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const data = await response.json().catch(() => null);
-    if (!response.ok || !data || data.ok !== true) {
-      throw new Error((data && data.error) || `HTTP ${response.status}`);
+  const MAX_ATTEMPTS = 3;
+  let lastError = null;
+
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
+    try {
+      // text/plain keeps this a CORS "simple request": no OPTIONS preflight, which
+      // avoids preflight/caching issues and saves a Worker request per submission.
+      // The Worker parses the raw JSON body and sends it back with CORS headers.
+      const response = await fetch(CONFIG.submitUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+        keepalive: true,
+      });
+      window.clearTimeout(timeoutId);
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data || data.ok !== true) {
+        const error = new Error((data && data.error) || `HTTP ${response.status}`);
+        error.status = response.status;
+        error.code = data && data.error;
+        error.retryable = !(
+          response.status >= 400 &&
+          response.status < 500 &&
+          response.status !== 408 &&
+          response.status !== 429
+        );
+        throw error;
+      }
+      clearDraft();
+      state.submitting = false;
+      state.submissionId = null;
+      state.screen = "thanks";
+      state.answers = {};
+      state.contact = { name: "", value: "", consent: false };
+      state.errors = {};
+      state.contactError = "";
+      state.submitError = "";
+      render();
+      scrollToTop();
+      return;
+    } catch (error) {
+      window.clearTimeout(timeoutId);
+      lastError = error;
+      const retryable = !(error && error.retryable === false);
+      console.error(`Survey submit attempt ${attempt} failed:`, error);
+      if (attempt < MAX_ATTEMPTS && retryable) {
+        await sleep(700 * attempt);
+        continue;
+      }
+      break;
     }
-    clearDraft();
-    state.submitting = false;
-    state.screen = "thanks";
-    state.answers = {};
-    state.contact = { name: "", value: "", consent: false };
-    state.errors = {};
-    state.contactError = "";
-    state.submitError = "";
-    render();
-    scrollToTop();
-  } catch (error) {
-    console.error("Survey submit failed:", error);
-    state.submitting = false;
-    state.submitError = "提交失败，请检查网络后重试。你的答案还在，不会丢失。";
-    render();
-    const banner = app.querySelector("[data-submit-error]");
-    if (banner) {
-      banner.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-      banner.focus({ preventScroll: true });
-    }
+  }
+
+  state.submitting = false;
+  if (lastError && lastError.retryable === false) {
+    state.submitError = "提交失败：服务器没有接受这份答案。你的答案已保存在本机，请返回检查后重试。";
+  } else {
+    state.submitError = "提交失败，已自动重试 2 次。你的答案已保存在本机，不会丢失；请检查网络后再点一次“提交问卷”。";
+  }
+  render();
+  const banner = app.querySelector("[data-submit-error]");
+  if (banner) {
+    banner.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    banner.focus({ preventScroll: true });
   }
 }
 
