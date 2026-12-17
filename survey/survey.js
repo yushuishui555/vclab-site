@@ -6,8 +6,8 @@ import SURVEY, {
   pruneAnswers,
   validateAnswers,
   validateContact,
-} from "./questions.js";
-import CONFIG from "./config.js";
+} from "./questions.js?v=20261217b";
+import CONFIG from "./config.js?v=20261217b";
 
 const DRAFT_KEY = "vclab-survey-ai-tools-2026-v1";
 const app = document.getElementById("app");
