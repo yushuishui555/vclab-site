@@ -128,7 +128,10 @@ function renderOptionLabel(question, option, answers) {
   const checked = isChecked(question, option.value, answers);
   const disabled = isOptionDisabled(question, option.value, answers);
   const inputType = question.type === "multi" ? "checkbox" : "radio";
-  return `<label class="option">
+  const classes = ["option"];
+  if (checked) classes.push("is-checked");
+  if (disabled) classes.push("is-disabled");
+  return `<label class="${classes.join(" ")}">
     <input type="${inputType}" name="${esc(question.id)}" value="${esc(option.value)}" data-qid="${esc(question.id)}"${checked ? " checked" : ""}${disabled ? " disabled" : ""}>
     <span class="option-mark" aria-hidden="true"></span>
     <span class="option-text">${esc(option.label)}</span>
@@ -384,6 +387,11 @@ function syncStepUI() {
     for (const input of card.querySelectorAll("input[data-qid]")) {
       input.checked = isChecked(question, input.value, state.answers);
       input.disabled = isOptionDisabled(question, input.value, state.answers);
+      const label = input.closest("label.option");
+      if (label) {
+        label.classList.toggle("is-checked", input.checked);
+        label.classList.toggle("is-disabled", input.disabled);
+      }
     }
 
     const errorNode = card.querySelector("[data-error-for]");
@@ -421,6 +429,9 @@ function syncStepUI() {
         }
       }
     }
+
+    const hasError = Boolean(state.errors[qid]) || (question.type === "contact" && Boolean(state.contactError));
+    card.classList.toggle("has-error", hasError);
   }
 }
 
