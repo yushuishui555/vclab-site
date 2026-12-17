@@ -18,7 +18,8 @@
 
 - 线上地址：**https://vclab.com.cfd/survey/**
 - 题目、选项、显示和跳过逻辑的单一数据源是 `survey/questions.js`。
-- 提交后端是 Cloudflare Worker + D1，前端 API 地址在 `survey/config.js`。
+- 提交后端是 Cloudflare Worker + D1；前端通过 `https://api.vclab.com.cfd`（Cloudflare Pages 自定义域名）访问，地址在 `survey/config.js`。这个自定义域名是为了让国内网络不挂代理也能提交。
+- 管理后台：https://api.vclab.com.cfd/admin（需要 Token，Token 不在本仓库）。
 - 改完题目后，需要把 `questions.js` 同步到 Worker 并重新部署 Worker，否则服务端校验和 CSV 表头会不一致。
 - 管理后台、管理 Token、部署与测试说明见工作区 `vclab-survey/README.md`（不放在本仓库，避免公开管理信息）。
 
