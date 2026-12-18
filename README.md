@@ -2,7 +2,7 @@
 
 **状态：已上线** — https://vclab.com.cfd （HTTPS，`www` 与 HTTP 会自动跳转到主域）
 
-占位页 + 站内调查问卷 + 邀请制 AI 技能库。占位页用于在正式建站前让 **https://vclab.com.cfd/** 保持可访问：Yunamo 的健康检查要求根域（`@`）有地址、站点能正常返回页面。首页底部有「参与 AI 工具使用调查」入口，问卷页在 **https://vclab.com.cfd/survey/**；另有 **https://vclab.com.cfd/skills/**（凭令牌进入的技能库）和独立的 **https://vclab.com.cfd/1208/** 页面。
+占位页 + 站内调查问卷 + 邀请制 AI 技能库。占位页用于在正式建站前让 **https://vclab.com.cfd/** 保持可访问：Yunamo 的健康检查要求根域（`@`）有地址、站点能正常返回页面。首页底部有「参与 AI 工具使用调查」入口，问卷页在 **https://vclab.com.cfd/survey/**；另有 **https://vclab.com.cfd/skills/**（凭令牌进入的技能库）、独立的 **https://vclab.com.cfd/1208/** 道歉页和 **https://vclab.com.cfd/kaoyan/** 考研祝福页。
 
 ## 文件说明
 
@@ -12,6 +12,7 @@
 | `survey/` | 调查问卷页（`index.html` / `survey.js` / `survey.css` / `questions.js` / `config.js`） |
 | `skills/` | AI 技能库前端：令牌登录页 + 目录/下载界面；**Skill 目录和 ZIP 不在本仓库**，由 Worker/KV 在登录后返回 |
 | `1208/` | 给 1208 小王女士的独立星空道歉页面（纯静态，无后端） |
+| `kaoyan/` | 给 1208 小王女士的考研祝福页面（纯静态；日出/星海/卷轴/抽签/上岸灯/烟花） |
 | `f07fe0c03585365889787c24f2cc4e82.txt` | 微信网站管理员认证文件，**不要删除** |
 | `CNAME` | 告诉 GitHub Pages 自定义域名是 `vclab.com.cfd` |
 | `.nojekyll` | 让 GitHub Pages 跳过 Jekyll 处理（可选） |
@@ -51,6 +52,14 @@
 Cloudflare Pages 版本由 `vclab-survey/sync-pages-site.mjs` 从本仓库同步生成，API 仍代理到同一个 Worker。改完站点后，除了 push GitHub，还要按 `vclab-survey/README.md` 的“重新部署整站到 Cloudflare Pages”命令再部署一次，镜像才会更新。
 
 `www.vclab.com.cfd` 已加入 Cloudflare Pages 项目；在 Yunamo 把 `www` 的 CNAME 从 `yushuishui555.github.io` 改成 `vclab-survey-api.pages.dev` 后，`https://www.vclab.com.cfd/` 即可直连。裸域 `vclab.com.cfd` 若也要脱离 GitHub Pages，需要把 DNS 托管迁到 Cloudflare 或在云猫使用 URL 转发（见工作区说明）。
+
+## 考研祝福页
+
+- 地址：**https://vclab.com.cfd/kaoyan/**，纯静态页面，自包含 CSS/JS/SVG/Canvas，不请求任何外部字体、CDN、Worker 或 `workers.dev`，因此**不需要开代理**即可访问（只要当前网络能打开 `vclab.com.cfd`）。
+- 页面内包含：固定日出/星海场景、卷轴祝福信（点击「上岸」印展开）、随机上岸签、点亮上岸灯（升起天灯 + 金色烟花）、考前小纸条；支持手机和 `prefers-reduced-motion`。
+- 考试日期标注为 2027 考研初试：2026 年 12 月 19–20 日。
+- 社交分享封面在 `kaoyan/og-cover.png`。
+- 如果微信仍拦截该域名（与页面无关，是域名风控），需要按微信站长认证/临时恢复流程处理，或让对方用浏览器打开。
 
 ## 方案：GitHub Pages
 

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>给 1208 小王女士的考研祝福</title>
+  <meta name="description" content="祝 1208 小王女士考研成功，一战成硕，稳稳上岸。">
+  <meta name="theme-color" content="#080b1f">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="祝小王女士考研成功">
+  <meta property="og:description" content="愿你一战成硕，稳稳上岸。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vclab.com.cfd/kaoyan/">
+  <meta property="og:image" content="https://vclab.com.cfd/kaoyan/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0e25'/%3E%3Ccircle cx='32' cy='35' r='15' fill='%23ffc978'/%3E%3Cpath d='M6 47c9-8 18-8 26 0s17 8 26 0v9H6z' fill='%23231d3f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css?v=20261218a">
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <div class="sky"></div>
+    <div class="sun"></div>
+    <canvas id="stars" class="sky-stars"></canvas>
+    <div class="sea">
+      <svg class="waves" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+        <path class="wave wave-1" d="M0,180 C180,120 300,230 480,180 C660,130 780,60 960,120 C1140,180 1260,110 1440,150 L1440,320 L0,320 Z"/>
+        <path class="wave wave-2" d="M0,220 C160,170 320,260 480,225 C640,190 800,130 960,180 C1120,230 1280,180 1440,215 L1440,320 L0,320 Z"/>
+        <path class="wave wave-3" d="M0,260 C200,220 340,295 520,265 C700,235 860,190 1040,235 C1220,280 1320,245 1440,270 L1440,320 L0,320 Z"/>
+      </svg>
+      <div class="sea-glow"></div>
+    </div>
+    <div class="birds">
+      <span class="bird bird-1"></span>
+      <span class="bird bird-2"></span>
+      <span class="bird bird-3"></span>
+    </div>
+    <div class="petals" id="petals"></div>
+  </div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="lantern-layer" id="lanternLayer" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <header class="topbar" id="topbar">
+    <div class="top-brand">
+      <span class="brand-star" aria-hidden="true">✦</span>
+      <span class="brand-date">12·08</span>
+      <span class="brand-sub">for Wang · 上岸</span>
+    </div>
+    <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="打开或关闭背景音乐" title="打开或关闭背景音乐">
+      <span class="music-icon" aria-hidden="true">♪</span><span class="music-label" id="musicLabel">音乐</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <p class="eyebrow reveal" style="--delay:70ms">TO · 1208 小王女士</p>
+        <p class="exam-date reveal" style="--delay:140ms"><span class="date-dot" aria-hidden="true"></span>2027 考研初试 · 12.19 — 12.20</p>
+        <h1 class="hero-title reveal" style="--delay:220ms">
+          <span class="hero-name">小王女士，</span>
+          <span class="hero-wish grad">考研成功。</span>
+        </h1>
+        <p class="hero-lead reveal" style="--delay:340ms">愿你一战成硕，稳稳上岸。</p>
+        <p class="hero-note reveal" style="--delay:440ms">你熬过的每一个夜，<br>都会变成照亮你的光。</p>
+        <div class="hero-actions reveal" style="--delay:560ms">
+          <a class="btn btn-primary" href="#wish">
+            <span>拆开你的上岸祝福</span>
+            <span class="btn-arrow" aria-hidden="true">↓</span>
+          </a>
+          <button class="btn btn-ghost" id="heroLight" type="button">
+            <span aria-hidden="true">✦</span><span>点亮一盏上岸灯</span>
+          </button>
+        </div>
+        <p class="hero-hint reveal" style="--delay:660ms">不用紧张，按自己的节奏来。</p>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span></span></div>
+    </section>
+
+    <section class="section wish-section" id="wish">
+      <div class="section-head reveal">
+        <p class="section-kicker">A LETTER FOR YOU</p>
+        <h2>写在上考场前</h2>
+        <p>有些话，想在考试前说给你听。</p>
+      </div>
+
+      <div class="scroll-stage reveal" id="scrollStage">
+        <div class="scroll-cover" id="scrollCover">
+          <div class="cover-top"><span>金榜题名</span><span>12 · 08</span></div>
+          <div class="cover-center">
+            <p class="cover-to">致 1208 小王女士</p>
+            <button class="scroll-seal" id="openScroll" type="button" aria-label="展开这封考前祝福信">
+              <span class="seal-inner">上岸</span>
+            </button>
+            <p class="cover-hint">轻触「上岸」印，展开这封信</p>
+          </div>
+          <div class="cover-bottom">2027 考研 · 12.19 — 12.20</div>
+        </div>
+
+        <article class="scroll-paper" id="scrollPaper" tabindex="-1" hidden>
+          <div class="paper-top">
+            <span class="paper-stamp">金榜题名</span>
+            <span>致 1208 小王女士</span>
+          </div>
+          <div class="scroll-salutation">小王女士：</div>
+          <div class="scroll-lines">
+            <p class="scroll-line">你熬过的夜、背过的书、做过的题，都已经变成了你的底气。</p>
+            <p class="scroll-line">考场上不用想太多，按自己的节奏，一题一题来。</p>
+            <p class="scroll-line">会的都写对，不确定的都能蒙对；写完的那一刻，就给自己一个大大的拥抱。</p>
+            <p class="scroll-line">无论结果如何，你都已经很了不起了。</p>
+            <p class="scroll-line scroll-line--last">祝小王女士：考研顺利，一战成硕，稳稳上岸！</p>
+          </div>
+          <div class="scroll-sign">—— 一直在你这边的人</div>
+          <div class="scroll-ps">P.S. 考完带你去吃好吃的，先专心考试。</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section sign-section" id="sign">
+      <div class="section-head reveal">
+        <p class="section-kicker">LUCKY DRAW</p>
+        <h2>抽一支上岸签</h2>
+        <p>考前的小仪式：点一下，抽一句只属于你的祝福。</p>
+      </div>
+
+      <div class="sign-stage reveal">
+        <div class="fortune" id="fortune">
+          <div class="fortune-top"><span>VCLab · 上岸签</span><span>NO. 1208</span></div>
+          <div class="fortune-body">
+            <p class="fortune-text" id="fortuneText" aria-live="polite">轻触下方按钮，抽一支今日上岸签</p>
+          </div>
+          <div class="fortune-seal" aria-hidden="true">上岸</div>
+        </div>
+        <button class="btn btn-primary" id="drawSign" type="button">抽一支上岸签</button>
+        <p class="sign-hint">每次抽到的签都不一样，挑一句喜欢的带走。</p>
+      </div>
+    </section>
+
+    <section class="section lantern-section" id="lantern">
+      <div class="lantern-layout">
+        <div class="lantern-copy reveal">
+          <p class="section-kicker">A LIGHT FOR YOU</p>
+          <h2>为你点亮一盏上岸灯</h2>
+          <p class="lantern-lead">把这盏灯放在夜色里，<br>愿它照亮你走进考场、也照亮你走出来的那段路。</p>
+          <p class="lantern-small">每点一次，就多一盏灯。<br>所有的好运气，都往你那里去。</p>
+          <button class="btn btn-primary" id="lanternBtn" type="button">
+            <span aria-hidden="true">✦</span><span>点亮一盏上岸灯</span>
+          </button>
+          <p class="lantern-count" id="lanternCount" aria-live="polite">已点亮 0 盏</p>
+        </div>
+        <div class="lantern-art reveal" id="lanternArt" aria-hidden="true">
+          <div class="lantern-halo"></div>
+          <div class="big-lantern">
+            <span class="lantern-cap"></span>
+            <span class="lantern-text">上岸</span>
+            <span class="lantern-tassel"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tips-section" id="tips">
+      <div class="section-head reveal">
+        <p class="section-kicker">BEFORE THE EXAM</p>
+        <h2>上考场前，再啰嗦几句</h2>
+        <p>不是大道理，是能帮你稳住的小事。</p>
+      </div>
+      <div class="tips-grid">
+        <article class="tip-card reveal" style="--delay:60ms">
+          <span class="tip-num">01</span>
+          <h3>证件和文具</h3>
+          <p>准考证、身份证、黑色签字笔、2B 铅笔、橡皮，提前装进透明文件袋。</p>
+        </article>
+        <article class="tip-card reveal" style="--delay:140ms">
+          <span class="tip-num">02</span>
+          <h3>时间与节奏</h3>
+          <p>提前到考点；开考后先易后难，留几分钟检查答题卡。</p>
+        </article>
+        <article class="tip-card reveal" style="--delay:220ms">
+          <span class="tip-num">03</span>
+          <h3>考完一科忘一科</h3>
+          <p>不对答案、不讨论，把注意力留给下一场。</p>
+        </article>
+        <article class="tip-card reveal" style="--delay:300ms">
+          <span class="tip-num">04</span>
+          <h3>吃饭和睡觉</h3>
+          <p>好好吃饭，好好睡觉；你只需要正常发挥，剩下的交给努力和运气。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="finale" id="finale">
+      <div class="finale-inner reveal">
+        <p class="section-kicker">FOR WANG · 1208</p>
+        <h2>小王女士，<br><span class="grad">考研成功。</span></h2>
+        <p class="finale-line">等你上岸。</p>
+        <p class="finale-quote">“愿你合上笔盖的那一刻，<br>有战士收刀入鞘的骄傲。”</p>
+        <p class="ps">P.S. 考完记得告诉我，<br>带你去吃好吃的。</p>
+        <button class="btn btn-ghost" id="finaleLight" type="button">
+          <span aria-hidden="true">✦</span><span>再点亮一盏上岸灯</span>
+        </button>
+      </div>
+      <footer>Made with care · for 小王女士 · 2027 考研</footer>
+    </section>
+  </main>
+
+  <canvas id="fireworks" class="fireworks" aria-hidden="true"></canvas>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="./main.js?v=20261218a" defer onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>
