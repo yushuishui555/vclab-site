@@ -1,10 +1,10 @@
 # VCLab 站点 · www.vclab.com.cfd
 
-**状态：已上线** — 主站 **https://www.vclab.com.cfd/**（Cloudflare Pages，国内不挂代理可直连）；GitHub Pages 备份在 https://vclab.com.cfd
+**状态：已上线** — 正式入口 **https://vclab.com.cfd/** 和 **https://www.vclab.com.cfd/**（都走 Cloudflare Pages，国内不挂代理可直连）；备用 https://api.vclab.com.cfd/
 
 占位页 + 站内调查问卷 + 邀请制 AI 技能库。首页底部有「参与 AI 工具使用调查」和「AI 技能库（凭令牌进入）」入口，问卷页在 **https://www.vclab.com.cfd/survey/**；另有 **https://www.vclab.com.cfd/skills/**（凭令牌进入的技能库）、独立的 **https://www.vclab.com.cfd/1208/** 道歉页和 **https://www.vclab.com.cfd/kaoyan/** 考研祝福页。
 
-> 2026-12-18：实测国内网络直连 GitHub Pages 的 4 个 IP 均超时、Cloudflare 正常，因此整站已迁移到 Cloudflare Pages，`www` 与 `api` 两个域名都直连可用；`vclab.com.cfd` 裸域保留在 GitHub Pages，若不挂代理会超时。
+> 2026-12-18/19：实测国内网络直连 GitHub Pages 的 4 个 IP 会超时、Cloudflare 正常，因此整站已迁移到 Cloudflare Pages；`@`、`www`、`api` 三条 CNAME 都指向 `vclab-survey-api.pages.dev`。为让 Cloudflare 校验 apex，Yunamo 的“拉平 @ CNAME”开关现在是关闭状态；云猫其余记录只保留这 3 条 CNAME。
 
 ## 文件说明
 
@@ -16,7 +16,7 @@
 | `1208/` | 给 1208 小王女士的独立星空道歉页面（纯静态，无后端） |
 | `kaoyan/` | 给 1208 小王女士的考研祝福页面（纯静态；日出/星海/卷轴/抽签/上岸灯/烟花） |
 | `f07fe0c03585365889787c24f2cc4e82.txt` | 微信网站管理员认证文件，**不要删除** |
-| `CNAME` | 告诉 GitHub Pages 自定义域名是 `vclab.com.cfd`（GitHub Pages 备份/裸域用） |
+| `CNAME` | 告诉 GitHub Pages 自定义域名是 `vclab.com.cfd`（历史文件；现在 DNS 已走 Cloudflare Pages） |
 | `.nojekyll` | 让 GitHub Pages 跳过 Jekyll 处理（可选） |
 | `README.md` | 本说明 |
 
@@ -44,17 +44,17 @@
 
 ## 国内访问与 Cloudflare Pages 镜像
 
-实测（本机不走代理）：`vclab.com.cfd` 指向的 GitHub Pages 4 个 IP 连接超时，而 Cloudflare 约 1 秒可通。因此整站已部署到 Cloudflare Pages 项目 `vclab-survey-api`，`www.vclab.com.cfd`（CNAME → vclab-survey-api.pages.dev）和 `api.vclab.com.cfd` 都已激活，国内直连可用：
+整站已部署到 Cloudflare Pages 项目 `vclab-survey-api`，`vclab.com.cfd`、`www.vclab.com.cfd`、`api.vclab.com.cfd` 三个域名都已激活，国内直连可用（Yunamo 记录只剩 3 条 CNAME，全部指向 `vclab-survey-api.pages.dev`；“拉平 @ CNAME”关闭）：
 
-- 主站：https://www.vclab.com.cfd/
+- 主站：https://vclab.com.cfd/ （等价：https://www.vclab.com.cfd/）
 - 备用镜像：https://api.vclab.com.cfd/
-- 问卷：https://www.vclab.com.cfd/survey/
-- 技能库：https://www.vclab.com.cfd/skills/
-- 1208 页面：https://www.vclab.com.cfd/1208/
+- 问卷：https://vclab.com.cfd/survey/ （或 www）
+- 技能库：https://vclab.com.cfd/skills/ （或 www）
+- 1208 页面：https://vclab.com.cfd/1208/ （或 www）
 
-Cloudflare Pages 版本由 `vclab-survey/sync-pages-site.mjs` 从本仓库同步生成，API 仍代理到同一个 Worker。改完站点后，除了 push GitHub，还要按 `vclab-survey/README.md` 的“重新部署整站到 Cloudflare Pages”命令再部署一次，`www` 才会更新。
+Cloudflare Pages 版本由 `vclab-survey/sync-pages-site.mjs` 从本仓库同步生成，API 仍代理到同一个 Worker。改完站点后，除了 push GitHub，还要按 `vclab-survey/README.md` 的“重新部署整站到 Cloudflare Pages”命令再部署一次，线上才会更新。
 
-裸域 `vclab.com.cfd` 仍指向 GitHub Pages；要让它也脱离代理，需要把 DNS 托管迁到 Cloudflare 或在云猫使用 URL 转发。**日常分享、二维码请使用 `www.vclab.com.cfd`。**
+原来的 GitHub Pages 4 个 A 记录已经移除；GitHub Pages 不再作为入口。二维码/分享卡仍指向 `www.vclab.com.cfd`，两个域名都能打开。
 
 ## 考研祝福页
 
@@ -64,7 +64,7 @@ Cloudflare Pages 版本由 `vclab-survey/sync-pages-site.mjs` 从本仓库同步
 - 社交分享封面在 `kaoyan/og-cover.png`。
 - 如果微信仍拦截该域名（与页面无关，是域名风控），需要按微信站长认证/临时恢复流程处理，或让对方用浏览器打开。
 
-## 原方案：GitHub Pages（现为备份 / 裸域）
+## 原方案：GitHub Pages（已停用，保留记录）
 
 GitHub Pages 托管在境外，**不需要 ICP 备案**，免费、自带 HTTPS，正好满足“先上线占位页”的需求。**当前国内直连会被网络阻断，日常请使用上面的 `www.vclab.com.cfd`（Cloudflare Pages）；以下保留原部署记录。**
 
