@@ -344,6 +344,24 @@
       font-family: var(--font-mono);
     }
 
+    .skills-cta {
+      border-color: rgba(96, 165, 250, .28);
+      background: rgba(96, 165, 250, .055);
+      color: #dbeafe;
+    }
+
+    .skills-cta:hover {
+      border-color: rgba(96, 165, 250, .55);
+      background: rgba(96, 165, 250, .1);
+    }
+
+    .skills-cta .survey-tag {
+      background: rgba(96, 165, 250, .16);
+      color: #93c5fd;
+    }
+
+    .skills-cta .survey-arrow { color: #93c5fd; }
+
     footer {
       position: fixed;
       left: 0;
@@ -418,6 +436,12 @@
     <a class="survey-cta" href="./survey/">
       <span class="survey-tag">SURVEY</span>
       <span>参与 AI 工具使用调查</span>
+      <span class="survey-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="survey-cta skills-cta" href="./skills/">
+      <span class="survey-tag">SKILLS</span>
+      <span>AI 技能库（凭令牌进入）</span>
       <span class="survey-arrow" aria-hidden="true">→</span>
     </a>
   </main>

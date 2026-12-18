@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VCLab · AI 技能库</title>
+  <meta name="description" content="VCLab AI 技能库：本地 AI Skill 与 MCP 配置，凭访问令牌进入。">
+  <meta name="theme-color" content="#05070d">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="VCLab · AI 技能库">
+  <meta property="og:description" content="本地 AI Skill 与 MCP 配置，凭访问令牌进入。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vclab.com.cfd/skills/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23070c16'/%3E%3Cpath d='M18 18l14 30 14-30' fill='none' stroke='%235eead4' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css?v=20261218a">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="grid" aria-hidden="true"></div>
+  <div class="spotlight" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="../" aria-label="返回 VCLab 首页">
+      <span class="mark" aria-hidden="true">V</span>
+      <b>VCLab</b>
+      <span class="brand-sub">AI Skills</span>
+    </a>
+    <nav class="nav" aria-label="站点导航">
+      <a class="nav-link" href="../">首页</a>
+      <a class="nav-link" href="../survey/">AI 问卷</a>
+      <span class="nav-current" aria-current="page">技能库</span>
+      <button class="logout" id="logoutBtn" type="button" hidden>退出</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="gate" id="gate">
+      <div class="gate-inner">
+        <div class="orb" aria-hidden="true">
+          <div class="ring ring--1"></div>
+          <div class="ring ring--2"></div>
+          <div class="core"><b>V</b></div>
+        </div>
+        <p class="eyebrow"><span class="dot"></span>VCLab · Private Skill Library</p>
+        <h1>AI 技能库<span class="cursor" aria-hidden="true">_</span></h1>
+        <p class="lead">我在用的 AI Skill 与 MCP，整理成一页，凭令牌进入。</p>
+        <div class="chips" aria-label="技能库概况">
+          <span>75 个 Skill</span>
+          <span>7 个分类</span>
+          <span>ZIP 打包下载</span>
+          <span>MCP 配置包</span>
+        </div>
+
+        <form class="gate-card" id="loginForm" autocomplete="off" novalidate>
+          <label class="gate-label" for="tokenInput">访问令牌</label>
+          <div class="gate-row">
+            <input id="tokenInput" name="token" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="VCLAB-XXXXX-XXXXX-XXXXX-XXXXX" aria-describedby="gateStatus">
+            <button class="btn btn-primary" id="loginBtn" type="submit">解锁技能库</button>
+          </div>
+          <p class="gate-status" id="gateStatus" role="status" aria-live="polite"></p>
+          <p class="gate-hint">令牌由 VCLab 单独发放，请勿公开转发；只保存在当前浏览器。没有令牌？可以先<a href="../survey/">填写 AI 工具问卷</a>。</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="library" id="library" hidden>
+      <div class="lib-head">
+        <div>
+          <p class="eyebrow"><span class="dot"></span>UNLOCKED · VCLab AI Skills</p>
+          <h1>AI 技能库</h1>
+          <p class="lead">全部 Skill 与 MCP 配置，打包下载。</p>
+        </div>
+        <div class="session">
+          <div class="session-top"><span class="session-badge">已解锁</span><span id="sessionLabel"></span></div>
+          <div class="session-expiry" id="sessionExpiry"></div>
+        </div>
+      </div>
+
+      <div class="bulk" id="bulk"></div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <label class="sr-only" for="search">搜索技能</label>
+          <input id="search" type="search" placeholder="搜索 Skill 名称、用途或关键词…" autocomplete="off">
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="按分类筛选"></div>
+        <span class="result-count" id="resultCount"></span>
+      </div>
+
+      <div id="categorySections"></div>
+
+      <section class="mcp-section" id="mcpSection">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">MCP</p>
+            <h2>MCP 工具</h2>
+            <p class="mcp-lead">本地 MCP 服务与配置模板，一起打包在「MCP 安装配置包」里。</p>
+          </div>
+          <button class="btn btn-primary" id="mcpDownload" type="button">下载 MCP 配置包</button>
+        </div>
+        <div class="mcp-grid" id="mcpGrid"></div>
+      </section>
+
+      <section class="notes">
+        <h2>使用说明</h2>
+        <ul id="notesList"></ul>
+        <p class="footnote">技能包来自 VCLab 本地已安装版本，仅供获得访问令牌的用户学习与自用；第三方 Skill 请遵守各自许可。本页不包含任何 API Key 或登录凭据。</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year">2026</span> VCLab · 邀请制 AI 技能库</span>
+    <a href="../survey/">AI 工具问卷 ↗</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="./app.js?v=20261218a" defer></script>
+</body>
+</html>
