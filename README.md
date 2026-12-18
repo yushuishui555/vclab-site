@@ -2,7 +2,7 @@
 
 **状态：已上线** — https://vclab.com.cfd （HTTPS，`www` 与 HTTP 会自动跳转到主域）
 
-占位页 + 站内调查问卷。占位页用于在正式建站前让 **https://vclab.com.cfd/** 保持可访问：Yunamo 的健康检查要求根域（`@`）有地址、站点能正常返回页面。首页底部有「参与 AI 工具使用调查」入口，问卷页在 **https://vclab.com.cfd/survey/**。
+占位页 + 站内调查问卷 + 邀请制 AI 技能库。占位页用于在正式建站前让 **https://vclab.com.cfd/** 保持可访问：Yunamo 的健康检查要求根域（`@`）有地址、站点能正常返回页面。首页底部有「参与 AI 工具使用调查」入口，问卷页在 **https://vclab.com.cfd/survey/**；另有 **https://vclab.com.cfd/skills/**（凭令牌进入的技能库）和独立的 **https://vclab.com.cfd/1208/** 页面。
 
 ## 文件说明
 
@@ -10,6 +10,9 @@
 |---|---|
 | `index.html` | 占位页，纯静态、无外部依赖，双击即可本地预览 |
 | `survey/` | 调查问卷页（`index.html` / `survey.js` / `survey.css` / `questions.js` / `config.js`） |
+| `skills/` | AI 技能库前端：令牌登录页 + 目录/下载界面；**Skill 目录和 ZIP 不在本仓库**，由 Worker/KV 在登录后返回 |
+| `1208/` | 给 1208 小王女士的独立星空道歉页面（纯静态，无后端） |
+| `f07fe0c03585365889787c24f2cc4e82.txt` | 微信网站管理员认证文件，**不要删除** |
 | `CNAME` | 告诉 GitHub Pages 自定义域名是 `vclab.com.cfd` |
 | `.nojekyll` | 让 GitHub Pages 跳过 Jekyll 处理（可选） |
 | `README.md` | 本说明 |
@@ -22,6 +25,19 @@
 - 管理后台：https://api.vclab.com.cfd/admin（需要 Token，Token 不在本仓库）。
 - 改完题目后，需要把 `questions.js` 同步到 Worker 并重新部署 Worker，否则服务端校验和 CSV 表头会不一致。
 - 管理后台、管理 Token、部署与测试说明见工作区 `vclab-survey/README.md`（不放在本仓库，避免公开管理信息）。
+
+## AI 技能库（令牌下载）
+
+- 入口：**https://vclab.com.cfd/skills/**；未登录只看到令牌输入框，看不到目录。
+- 目录读取和 ZIP 下载都走 `https://api.vclab.com.cfd/api/skills/*`，由 Worker 校验访问令牌后从 Workers KV 私有存储返回；ZIP 不提交到本仓库。
+- 令牌生成/撤销后台：https://api.vclab.com.cfd/skills-admin（管理员 Token 与问卷后台相同）。
+- 令牌管理、打包、上传和验证步骤见工作区 `vclab-ai-skills/README.md`。
+- 该页面不影响问卷；问卷提交仍走原来的 `/api/submit`。
+
+## 1208 页面
+
+- 地址：**https://vclab.com.cfd/1208/**，是一个独立静态页，不依赖后端，也不改问卷入口。
+- 入口参数：`1208` 是给对方的称呼/纪念数字；要换对象或文案时直接改 `1208/index.html`、`main.js` 中的文字即可。
 
 ## 方案：GitHub Pages
 
