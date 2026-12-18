@@ -39,6 +39,19 @@
 - 地址：**https://vclab.com.cfd/1208/**，是一个独立静态页，不依赖后端，也不改问卷入口。
 - 入口参数：`1208` 是给对方的称呼/纪念数字；要换对象或文案时直接改 `1208/index.html`、`main.js` 中的文字即可。
 
+## 国内访问与 Cloudflare Pages 镜像
+
+实测（本机不走代理）：`vclab.com.cfd` 指向的 GitHub Pages 4 个 IP 连接超时，而 Cloudflare 的 `api.vclab.com.cfd` 约 1 秒可通。因此除了 GitHub Pages，整站也同步部署了一份到 Cloudflare Pages 项目 `vclab-survey-api`：
+
+- 整站首页：https://api.vclab.com.cfd/
+- 问卷：https://api.vclab.com.cfd/survey/
+- 技能库：https://api.vclab.com.cfd/skills/
+- 1208 页面：https://api.vclab.com.cfd/1208/
+
+Cloudflare Pages 版本由 `vclab-survey/sync-pages-site.mjs` 从本仓库同步生成，API 仍代理到同一个 Worker。改完站点后，除了 push GitHub，还要按 `vclab-survey/README.md` 的“重新部署整站到 Cloudflare Pages”命令再部署一次，镜像才会更新。
+
+`www.vclab.com.cfd` 已加入 Cloudflare Pages 项目；在 Yunamo 把 `www` 的 CNAME 从 `yushuishui555.github.io` 改成 `vclab-survey-api.pages.dev` 后，`https://www.vclab.com.cfd/` 即可直连。裸域 `vclab.com.cfd` 若也要脱离 GitHub Pages，需要把 DNS 托管迁到 Cloudflare 或在云猫使用 URL 转发（见工作区说明）。
+
 ## 方案：GitHub Pages
 
 GitHub Pages 托管在境外，**不需要 ICP 备案**，免费、自带 HTTPS，正好满足“先上线占位页”的需求。
